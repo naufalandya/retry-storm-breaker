@@ -1,0 +1,19 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/retry-storm-breaker
+/bin/
+
+# Test and coverage artifacts
+*.test
+*.out
+coverage.txt
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Build, Vet & Race Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test with Race Detector
+        run: go test -v -race -count=1 ./...
+
+      - name: Benchmarks (Smoke)
+        run: go test -run=^$ -bench=. -benchtime=100ms ./...
+
+      - name: Build CLI
+        run: go build -o retry-storm-breaker ./cmd/retry-storm-breaker
+
+      - name: Run Metastable Chaos Simulation
+        run: ./retry-storm-breaker simulate --out-dir reports
